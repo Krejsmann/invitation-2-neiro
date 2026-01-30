@@ -136,8 +136,8 @@ body::after,
 
 @media(width<700px){
   .preloader-convert img{
-    height: 300px;
-    width: 330px;
+    height: 180px;
+    width: 250px;
   }
 }
 

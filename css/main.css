@@ -2,6 +2,41 @@
 @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;700&display=swap');
 body{
     overflow-x: hidden;
+    height: 100%;
+}
+
+body {
+    margin: 0 !important;
+    padding: 0 !important;
+    min-height: 100vh;
+    height: auto;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Убедитесь что у html тоже нет отступов */
+html {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+/* Уберите лишние отступы у body и html */
+/* Скрыть все что выходит за пределы */
+body {
+    position: relative;
+}
+body {
+    overflow: hidden;
+    height: 100vh;
+}
+
+.main-content {
+    height: 100vh;
+    overflow-y: auto;
+}
+/* Если есть конкретный элемент - найдите его */
+body > *:last-child {
+    margin-bottom: 0 !important;
 }
 /* ТОЧКИ ДЛЯ ОСНОВНОГО КОНТЕНТА */
 .main-content-dots {
@@ -19,7 +54,9 @@ body{
 .main-content.show ~ .main-content-dots {
     opacity: 1;
 }
-
+.preloader{
+    overflow:hidden;
+}
 .main-content-dots::before {
     content: '';
     position: absolute;
@@ -1598,4 +1635,25 @@ body{
     .form-textarea {
         font-size: 16px !important; /* Предотвращает масштабирование на iOS */
     }
+}
+
+/* В main.css */
+.main-survey {
+    min-height: 100vh; /* Измените на 100vh если стоит auto */
+    padding-bottom: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+/* Уберите лишние отступы у всех секций */
+.main-content > * {
+    margin-bottom: 0;
+}
+
+.main-content > *:last-child {
+    padding-bottom: 20px; /* или 0 если не нужно */
+}
+
+/* Уберите пустое пространство после последней секции */
+body > main:last-child {
+    padding-bottom: 0;
 }
