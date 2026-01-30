@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Приглашение на Юбилей</title>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/preloader.css">
+  <link rel="stylesheet" href="css/calendar.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/timer.css">
+
+</head>
+
+<body>
+  <div class="preloader">
+    <div class="preloader-text"></div>
+    <div class="preloader-convert">
+      <button class="preloader-button"><img src="img/convert.png" alt=""></button>
+      <div class="preloader-end">
+        <div class="marquee-container">
+          <div class="marquee-text">• НАЖМИТЕ НА КОНВЕРТ ЧТОБЫ ОТКРЫТЬ ЕГО •</div>
+          <div class="marquee-text">• НАЖМИТЕ НА КОНВЕРТ ЧТОБЫ ОТКРЫТЬ ЕГО •</div>
+          <div class="marquee-text">• НАЖМИТЕ НА КОНВЕРТ ЧТОБЫ ОТКРЫТЬ ЕГО •</div>
+          <div class="marquee-text">• НАЖМИТЕ НА КОНВЕРТ ЧТОБЫ ОТКРЫТЬ ЕГО •</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="main-content" id="mainContent">
+    <div class="main-invite">
+      <div class="date-watermark">06.02</div>
+      <div class="main-invite-text">
+      </div>
+      <div class="main-invite-other">
+        <!-- Календарь -->
+        <div class="calendar-section">
+          <div class="calendar-container">
+            <div class="calendar-header">
+              <h2 class="calendar-title">Февраль</h2>
+              <div class="calendar-subtitle">2026 год</div>
+            </div>
+
+            <div class="calendar-grid">
+              <div class="weekdays">
+                <div>Пн</div>
+                <div>Вт</div>
+                <div>Ср</div>
+                <div>Чт</div>
+                <div>Пт</div>
+                <div>Сб</div>
+                <div>Вс</div>
+              </div>
+
+              <div class="calendar-dates" id="calendarDates">
+                <!-- Заполнится через JavaScript -->
+              </div>
+            </div>
+
+            <div class="calendar-footer">
+              <div class="highlighted-date-info">
+                <span class="date-number">06</span>
+                <span class="date-text">День Юбилея</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Таймер обратного отсчета -->
+        <div class="timer-section">
+          <div class="timer-container">
+            <div class="timer-subtitle">Обратный отсчет</div>
+
+            <div class="timer-display">
+              <div class="timer-unit">
+                <div class="timer-value" id="timerDays">00</div>
+                <div class="timer-label">Дней</div>
+              </div>
+
+              <div class="timer-unit">
+                <div class="timer-value" id="timerHours">00</div>
+                <div class="timer-label">Часов</div>
+              </div>
+
+              <div class="timer-unit">
+                <div class="timer-value" id="timerMinutes">00</div>
+                <div class="timer-label">Минут</div>
+              </div>
+
+              <div class="timer-unit">
+                <div class="timer-value" id="timerSeconds">00</div>
+                <div class="timer-label">Секунд</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="main-place">
+      <div class="place-container">
+        <!-- Декоративный элемент -->
+        <div class="place-decoration"></div>
+
+        <!-- Заголовок -->
+        <h2 class="place-title">Место проведения</h2>
+
+        <!-- Основной контент -->
+        <div class="place-content">
+          <!-- Информация о месте -->
+          <div class="place-info">
+            <div class="place-info-item">
+              <div class="place-icon">📍</div>
+              <div class="place-text">
+                <h3>Ресторан "Династия"</h3>
+                <p>ул. Горького, 51</p>
+              </div>
+            </div>
+
+            <div class="place-info-item">
+              <div class="place-icon">📅</div>
+              <div class="place-text">
+                <h3>Дата и время</h3>
+                <p>6 февраля 2026 года</p>
+                <p>18:00</p>
+              </div>
+            </div>
+
+            <div class="place-info-item">
+              <div class="place-icon">🎉</div>
+              <div class="place-text">
+                <h3>Дресс-код</h3>
+                <p>Вечерний наряд</p>
+              </div>
+            </div>
+
+            <div class="place-details">
+              <p>Ресторан "Династия" — уютное место с изысканной кухней и теплой атмосферой, идеально подходящее для
+                празднования такого важного события.</p>
+            </div>
+          </div>
+
+          <!-- Карта -->
+          <div class="place-map">
+            <div class="map-container" id="map-container">
+              <!-- Яндекс.Карта будет вставлена сюда -->
+            </div>
+            <div class="map-overlay">
+              <p>Нажмите для просмотра карты</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Декоративная рамка -->
+        <div class="place-border"></div>
+      </div>
+    </div>
+
+    <div class="main-opros">
+      <!-- Блок опроса -->
+      <div class="main-survey">
+        <div class="survey-container">
+          <!-- Декоративные элементы -->
+          <div class="survey-decoration top-left"></div>
+          <div class="survey-decoration top-right"></div>
+          <div class="survey-decoration bottom-left"></div>
+          <div class="survey-decoration bottom-right"></div>
+
+          <!-- Заголовок -->
+          <h2 class="survey-title">Подтвердите участие</h2>
+          <p class="survey-subtitle">Пожалуйста, заполните форму чтобы мы могли подготовиться к встрече</p>
+
+          <!-- Форма опроса -->
+          <form class="survey-form" id="surveyForm">
+            <!-- Имя -->
+            <div class="form-group">
+              <label for="name" class="form-label">
+                <span class="label-icon">👤</span>
+                Ваше имя
+              </label>
+              <input type="text" id="name" name="name" class="form-input" placeholder="Иван Иванов" required
+                autocomplete="name">
+              <div class="form-error" id="nameError"></div>
+            </div>
+
+            <!-- Присутствие -->
+            <div class="form-group">
+              <div class="form-label">
+                <span class="label-icon">✅</span>
+                Сможете прийти?
+              </div>
+              <div class="checkbox-group">
+                <label class="checkbox-label">
+                  <input type="checkbox" name="attendance" id="attendanceYes" class="checkbox-input" checked>
+                  <span class="checkbox-custom"></span>
+                  <span class="checkbox-text">Да, с удовольствием!</span>
+                </label>
+
+                <label class="checkbox-label">
+                  <input type="checkbox" name="attendance" id="attendanceNo" class="checkbox-input">
+                  <span class="checkbox-custom"></span>
+                  <span class="checkbox-text">К сожалению, не смогу</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Предпочтения по алкоголю -->
+            <div class="form-group">
+              <div class="form-label">
+                <span class="label-icon">🍷</span>
+                Алкогольные предпочтения
+              </div>
+              <div class="radio-group">
+                <label class="radio-label">
+                  <input type="radio" name="alcohol" value="wine" class="radio-input" checked>
+                  <span class="radio-custom"></span>
+                  <span class="radio-text">
+                    <span class="radio-icon">🍷</span>
+                    Вино
+                  </span>
+                </label>
+
+                <label class="radio-label">
+                  <input type="radio" name="alcohol" value="vodka" class="radio-input">
+                  <span class="radio-custom"></span>
+                  <span class="radio-text">
+                    <span class="radio-icon">🥃</span>
+                    Водка
+                  </span>
+                </label>
+
+                <label class="radio-label">
+                  <input type="radio" name="alcohol" value="beer" class="radio-input">
+                  <span class="radio-custom"></span>
+                  <span class="radio-text">
+                    <span class="radio-icon">🍺</span>
+                    Пиво
+                  </span>
+                </label>
+
+                <label class="radio-label">
+                  <input type="radio" name="alcohol" value="none" class="radio-input">
+                  <span class="radio-custom"></span>
+                  <span class="radio-text">
+                    <span class="radio-icon">🚫</span>
+                    Не употребляю
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Пожелания -->
+            <div class="form-group">
+              <label for="wishes" class="form-label">
+                <span class="label-icon">💭</span>
+                Ваши пожелания
+              </label>
+              <textarea id="wishes" name="wishes" class="form-textarea"
+                placeholder="Пожелания, особые предпочтения..." rows="4"></textarea>
+              <div class="char-counter">
+                <span id="charCount">0</span>/500
+              </div>
+            </div>
+
+            <!-- Кнопка отправки -->
+            <div class="form-submit">
+              <button type="submit" class="submit-button" id="submitButton">
+                <span class="button-text">Отправить ответ</span>
+                <span class="button-icon">✈️</span>
+              </button>
+
+              <!-- Сообщения об отправке -->
+              <div class="form-messages">
+                <div class="success-message" id="successMessage">
+                  ✅ Спасибо! Ваш ответ отправлен
+                </div>
+                <div class="error-message" id="errorMessage">
+                  ❌ Ошибка отправки. Попробуйте позже
+                </div>
+                <div class="loading-message" id="loadingMessage">
+                  ⏳ Отправка...
+                </div>
+              </div>
+            </div>
+
+            <!-- Информация о приватности -->
+          </form>
+
+          <!-- Индикатор прогресса -->
+          <div class="survey-progress">
+            <div class="progress-bar">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-text">Заполнено: <span id="progressPercent">0%</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+
+  <script src="./js/preloader.js"></script>
+  <script src="./js/main.js"></script>
+  <script src="./js/calendar.js"></script>
+  <script src="./js/timer.js"></script>
+</body>
+
+</html>

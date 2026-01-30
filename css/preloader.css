@@ -1,0 +1,230 @@
+/* preloader.css */
+
+.preloader{
+  font-family: "Playfair", serif;
+  font-weight: 400;
+  font-style: normal;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10000;
+  overflow: hidden;
+}
+
+.preloader-text{
+  text-align: center;
+  font-size:32px;
+}
+
+/* ТОЧКИ ТОЛЬКО ДЛЯ ПРЕЛОАДЕРА - ВНУТРИ ПРЕЛОАДЕРА! */
+.preloader::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(circle at 20% 30%, rgba(220, 220, 220, 0.1) 1px, transparent 1px),
+        radial-gradient(circle at 40% 70%, rgba(169, 169, 169, 0.15) 2px, transparent 2px),
+        radial-gradient(circle at 60% 20%, rgba(128, 128, 128, 0.2) 1px, transparent 1px);
+    background-size: 300px 300px, 200px 200px, 400px 400px, 250px 250px, 350px 350px;
+    animation: particlesMove 20s linear infinite;
+    z-index: 9998; /* Ниже текста прелоадера */
+    pointer-events: none;
+}
+
+@keyframes particlesMove {
+    0% { background-position: 0 0, 100px 100px, 200px 200px, 300px 300px, 400px 400px; }
+    100% { background-position: 300px 300px, 400px 400px, 500px 500px, 600px 600px, 700px 700px; }
+}
+
+/* УБИРАЕМ ТОЧКИ ИЗ BODY::BEFORE! */
+body::before {
+    content: none !important;
+    display: none !important;
+}
+
+/* Стили для фона тела - БЕЗ точек */
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    position: relative;
+    background: #0c1c2c !important; /* Простой фон без градиента */
+    font-family: 'Playfair', serif;
+}
+
+/* Прелоадер со своим градиентом */
+.preloader {
+    background: linear-gradient(135deg, 
+        #0c1c2c 0%, 
+        #000000 33%, 
+        #b9472b 66%, 
+        #8b4513 100%);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Основной контент */
+.main-content {
+    background: linear-gradient(135deg, #0c1c2c 0%, #1d3a5c 100%);
+    position: relative;
+    z-index: 10;
+}
+
+/* Убираем все лишние псевдоэлементы из body */
+body::after,
+.light-effect,
+.decorative-elements,
+.shadow-depth {
+    display: none !important;
+}
+
+/* Стили для прелоадера (чтобы он был виден на фоне) */
+.preloader {
+  display:flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.preloader-text {
+    display: block;
+    min-height: 200px;
+    color: #ffffff;
+    font-size: 2.5rem;
+    font-family: 'Playfair';
+    text-shadow: 
+        0 0 10px rgba(10, 26, 78, 0.5),
+        0 0 20px rgba(20, 7, 94, 0.3),
+        2px 2px 4px rgba(0, 0, 0, 0.5);
+    letter-spacing: 3px;
+    position: relative;
+    z-index: 10001;
+}
+
+.preloader-convert {
+  margin: 0 auto;
+  position: relative;
+  z-index: 10002;
+}
+
+.preloader-convert img {
+    animation: going 5s ease-in-out infinite;
+    display: block;
+    max-width: 400px;
+    width: 100%;
+    height: auto;
+}
+
+@keyframes going {
+    0% { transform: rotate(0deg); }
+    25% { transform: rotate(10deg); }
+    50% { transform: rotate(0deg); }
+    75% { transform: rotate(-10deg); }
+    100% { transform: rotate(0deg); }
+}
+
+@media(width<700px){
+  .preloader-convert img{
+    height: 300px;
+    width: 330px;
+  }
+}
+
+.preloader-button{
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    outline: none;
+    text-align: left;
+    display: block;
+    position: relative;
+    z-index: 10003;
+}
+
+/* Улучшенная бегущая строка */
+.preloader-end {
+    position: fixed;
+    bottom: 40px;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    z-index: 10004;
+}
+
+.preloader-end::before,
+.preloader-end::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: repeating-linear-gradient(
+        to right,
+        transparent,
+        transparent 10px,
+        #D4AF37 10px,
+        #D4AF37 20px
+    );
+}
+
+.preloader-end::before {
+    top: 0;
+}
+
+.preloader-end::after {
+    bottom: 0;
+}
+
+.marquee-container {
+    display: flex;
+    width: 200%;
+    animation: marquee 20s linear infinite;
+}
+
+.marquee-text {
+    flex: 0 0 auto;
+    color: #D4AF37;
+    font-family: 'Playfair', serif;
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 0 50px;
+    white-space: nowrap;
+}
+
+@keyframes marquee {
+    0% {
+        transform: translateX(0%);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+/* Когда прелоадер скрыт */
+.preloader.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 1s ease, visibility 1s ease;
+}

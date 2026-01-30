@@ -1,0 +1,258 @@
+/* ТАЙМЕР ОБРАТНОГО ОТСЧЕТА */
+.timer-section {
+    width: 100%;
+    max-width: 600px;
+    margin: 40px auto 0;
+    text-align: center;
+      /* opacity: 0;
+      transform: translateY(30px);
+      animation: fadeInUp 0.8s ease forwards;
+      animation-delay: 3.8s; */
+    position: relative;
+    z-index: 30;
+}
+
+.timer-container {
+    background: rgba(12, 28, 44, 0.7);
+    border-radius: 20px;
+    padding: 25px;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    box-shadow: 
+        0 10px 30px rgba(0, 0, 0, 0.3),
+        0 0 30px rgba(212, 175, 55, 0.1);
+    backdrop-filter: blur(10px);
+}
+
+.timer-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.8rem;
+    color: #D4AF37;
+    margin: 0 0 15px 0;
+    text-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+    line-height: 1.1;
+}
+
+.timer-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.8);
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+}
+
+.timer-display {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.timer-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(212, 175, 55, 0.1);
+    border-radius: 15px;
+    padding: 20px 10px;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    transition: all 0.3s ease;
+    min-height: 120px;
+}
+
+.timer-unit:hover {
+    background: rgba(212, 175, 55, 0.15);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(212, 175, 55, 0.2);
+}
+
+.timer-value {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3.5rem;
+    color: #D4AF37;
+    line-height: 1;
+    margin-bottom: 5px;
+    text-shadow: 0 0 10px rgba(212, 175, 55, 0.7);
+    font-weight: 400;
+}
+
+.timer-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.8);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 500;
+}
+
+.timer-message {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin-top: 15px;
+    padding: 15px;
+    background: rgba(212, 175, 55, 0.05);
+    border-radius: 10px;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    animation: pulseMessage 3s ease-in-out infinite;
+}
+
+@keyframes pulseMessage {
+    0%, 100% {
+        box-shadow: 0 0 10px rgba(212, 175, 55, 0.1);
+    }
+    50% {
+        box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+    }
+}
+
+.timer-date {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2rem;
+    color: #D4AF37;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(212, 175, 55, 0.3);
+    text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+}
+
+/* Анимация для чисел таймера */
+@keyframes numberPulse {
+    0%, 100% {
+        transform: scale(1);
+        text-shadow: 0 0 10px rgba(212, 175, 55, 0.7);
+    }
+    50% {
+        transform: scale(1.05);
+        text-shadow: 0 0 20px rgba(212, 175, 55, 0.9);
+    }
+}
+
+.timer-value.changing {
+    animation: numberPulse 0.5s ease;
+}
+
+/* Адаптивность таймера */
+@media (max-width: 768px) {
+    .timer-section {
+        max-width: 500px;
+        margin: 30px auto 0;
+    }
+    
+    .timer-container {
+        padding: 20px;
+    }
+    
+    .timer-title {
+        font-size: 2.2rem;
+    }
+    
+    .timer-display {
+        gap: 10px;
+    }
+    
+    .timer-unit {
+        min-height: 100px;
+        padding: 15px 5px;
+    }
+    
+    .timer-value {
+        font-size: 2.8rem;
+    }
+    
+    .timer-label {
+        font-size: 0.8rem;
+    }
+    
+    .timer-date {
+        font-size: 1.6rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .timer-section {
+        max-width: 100%;
+        padding: 0 10px;
+        margin: 20px auto 0;
+    }
+    
+    .timer-container {
+        padding: 15px;
+        border-radius: 15px;
+    }
+    
+    .timer-title {
+        font-size: 1.8rem;
+    }
+    
+    .timer-subtitle {
+        font-size: 0.9rem;
+        letter-spacing: 1.5px;
+    }
+    
+    .timer-display {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        margin-bottom: 15px;
+    }
+    
+    .timer-unit {
+        min-height: 90px;
+        padding: 15px 5px;
+    }
+    
+    .timer-value {
+        font-size: 2.2rem;
+    }
+    
+    .timer-label {
+        font-size: 0.75rem;
+        letter-spacing: 1.5px;
+    }
+    
+    .timer-message {
+        font-size: 0.9rem;
+        padding: 10px;
+    }
+    
+    .timer-date {
+        font-size: 1.4rem;
+        margin-top: 15px;
+    }
+}
+
+/* Для очень маленьких экранов */
+@media (max-width: 340px) {
+    .timer-display {
+        gap: 8px;
+    }
+    
+    .timer-unit {
+        min-height: 80px;
+        padding: 12px 5px;
+    }
+    
+    .timer-value {
+        font-size: 1.8rem;
+    }
+    
+    .timer-label {
+        font-size: 0.7rem;
+        letter-spacing: 1px;
+    }
+}
+/* timer.css */
+/* .timer-section.hidden {
+    opacity: 0 !important;
+    transform: translateY(30px) !important;
+    pointer-events: none;
+    visibility: hidden;
+} */
+
+.timer-section.visible {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+    visibility: visible;
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
